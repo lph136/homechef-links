@@ -1044,14 +1044,14 @@
 			let slideIndex = 0;
 			const maxIndex = Math.max(0, slides.length - Math.ceil(perView));
 
-			slides.forEach((_, i) => {
+			for (let i = 0; i <= maxIndex; i++) {
 				const b = document.createElement('button');
 				b.type = 'button';
-				b.setAttribute('aria-label', `Go to slide ${i + 1}`);
+				b.setAttribute('aria-label', `Go to position ${i + 1}`);
 				if (i === 0) b.classList.add('active-dot');
 				b.addEventListener('click', () => goToSlide(i));
 				dotsWrap.appendChild(b);
-			});
+			}
 
 			function renderSlider() {
 				track.style.transform = `translateX(calc(-1 * ${slideIndex} * var(--slide-step)))`;
@@ -1066,10 +1066,39 @@
 				renderSlider();
 			}
 
+			// Autoplay: advances through the collection, pauses while the user interacts.
+			const sliderEl = dotsWrap.parentElement;
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			let autoplayTimer = null;
+
+			function startAutoplay() {
+				if (reducedMotion || autoplayTimer !== null) return;
+				autoplayTimer = window.setInterval(() => {
+					goToSlide(slideIndex < maxIndex ? slideIndex + 1 : 0);
+				}, 4000);
+			}
+
+			function stopAutoplay() {
+				if (autoplayTimer === null) return;
+				window.clearInterval(autoplayTimer);
+				autoplayTimer = null;
+			}
+
+			sliderEl.addEventListener('pointerenter', stopAutoplay);
+			sliderEl.addEventListener('pointerleave', startAutoplay);
+			sliderEl.addEventListener('focusin', stopAutoplay);
+			sliderEl.addEventListener('focusout', (e) => {
+				if (!sliderEl.contains(e.relatedTarget)) startAutoplay();
+			});
+			document.addEventListener('visibilitychange', () => {
+				document.hidden ? stopAutoplay() : startAutoplay();
+			});
+
 			let dragStart = null;
 			track.addEventListener('pointerdown', (e) => {
 				dragStart = e.clientX;
 				track.classList.add('no-transition');
+				stopAutoplay();
 			});
 			window.addEventListener('pointerup', (e) => {
 				if (dragStart === null) return;
@@ -1077,7 +1106,10 @@
 				dragStart = null;
 				track.classList.remove('no-transition');
 				if (Math.abs(delta) > 40) goToSlide(slideIndex + (delta < 0 ? 1 : -1));
+				if (!sliderEl.matches(':hover') && !sliderEl.contains(document.activeElement)) startAutoplay();
 			});
+
+			startAutoplay();
 
 			// ---------------- Quiz ----------------
 			const quizRoot = document.getElementById('quizRoot');
