@@ -782,6 +782,41 @@
 				background: var(--color-accent-light);
 			}
 
+			/* ---------- Brands ---------- */
+			.brands-section {
+				padding: 0.9rem 1rem 1rem;
+				border-top: 1px solid var(--color-border);
+			}
+
+			.brands-title {
+				margin: 0 0 0.7rem;
+				color: var(--color-accent);
+				font-size: 0.8rem;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+			}
+
+			.brand-list {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.45rem;
+			}
+
+			.brand-chip {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-height: 2.1rem;
+				padding: 0.4rem 0.75rem;
+				border: 1px solid var(--color-link-hover-border);
+				border-radius: 999px;
+				background: var(--color-pale);
+				color: var(--color-sale);
+				font-size: 0.8rem;
+				font-weight: 700;
+			}
+
 			/* ---------- Highlights ---------- */
 			.highlights {
 				display: grid;
@@ -981,8 +1016,22 @@
 							</div>
 						</div>
 
+						<section class="brands-section" aria-label="Brands">
+							<h3 class="brands-title">Thương hiệu chính hãng</h3>
+							<div class="brand-list">
+								<span class="brand-chip">Scanpan</span>
+								<span class="brand-chip">Tefal</span>
+								<span class="brand-chip">Zojirushi</span>
+								<span class="brand-chip">Luminarc</span>
+								<span class="brand-chip">Philips</span>
+								<span class="brand-chip">Bodum</span>
+								<span class="brand-chip">Dreamfarm</span>
+								<span class="brand-chip">Wilmax</span>
+							</div>
+						</section>
+
 						<ul class="highlights" aria-label="Brand highlights">
-							<li>Chính hãng Scanpan, Tefal, Zojirushi, Luminarc, Philips, Bodum</li>
+							<li>Sản phẩm chính hãng 100%, nguồn gốc rõ ràng</li>
 							<li>Giao hàng toàn quốc, nhận hàng tại nhà</li>
 							<li>Thanh toán linh hoạt nhiều hình thức</li>
 							<li>Đổi trả và bảo hành chính hãng</li>
