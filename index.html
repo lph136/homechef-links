@@ -731,8 +731,9 @@
 				display: block;
 				flex: 0 0 var(--slide-width);
 				min-width: 0;
-				aspect-ratio: var(--slide-aspect-ratio, 4 / 5);
+				aspect-ratio: var(--slide-aspect-ratio, 1 / 1);
 				overflow: hidden;
+				border-radius: 10px;
 				color: #fff8f4;
 				text-decoration: none;
 				background: #751007 center / cover no-repeat;
@@ -972,7 +973,7 @@
 						<div class="about-slider" aria-label="Quick slides">
 							<div
 								class="slider"
-								style="--slide-aspect-ratio: 4 / 5; --slides-per-view: 2.5; --slide-gap-count: 2;"
+								style="--slide-aspect-ratio: 1 / 1; --slides-per-view: 2.5; --slide-gap-count: 2;"
 							>
 								<div class="slider-track" id="sliderTrack"></div>
 								<div class="slider-dots" id="sliderDots" aria-hidden="true"></div>
