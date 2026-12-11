@@ -735,16 +735,7 @@
 				overflow: hidden;
 				color: #fff8f4;
 				text-decoration: none;
-				background: var(--slide-bg, var(--color-cover-gradient));
-			}
-
-			.slide::before {
-				content: '';
-				position: absolute;
-				inset: 0;
-				background: url('Assets/cover.png') center / cover no-repeat;
-				opacity: 0.85;
-				mix-blend-mode: overlay;
+				background: #751007 center / cover no-repeat;
 			}
 
 			.slide-overlay {
@@ -1019,11 +1010,11 @@
 		<script>
 			// ---------------- Slider ----------------
 			const slides = [
-				{ label: 'Khuyến Mại', sublabel: 'Bếp sang - Deal xịn, giảm đến 33%', url: 'https://homechef.com.vn/do-bep-tot-sale', bg: 'linear-gradient(150deg, #751007, #f15b22)' },
-				{ label: 'Đồ bếp', sublabel: 'Nồi chảo, dụng cụ nấu ăn', url: 'https://homechef.com.vn/do-bep', bg: 'linear-gradient(150deg, #a8220d, #f15b22)' },
-				{ label: 'Đồ thuỷ tinh / sứ', sublabel: 'Bát đĩa, ly cốc, bình trà', url: 'https://homechef.com.vn/do-thuy-tinh', bg: 'linear-gradient(150deg, #5c0d05, #a8220d)' },
-				{ label: 'Đồ điện', sublabel: 'Tiện lợi cho bếp hiện đại', url: 'https://homechef.com.vn/do-dien-gia-dung', bg: 'linear-gradient(150deg, #f15b22, #751007)' },
-				{ label: 'Bình hộp giữ nhiệt', sublabel: 'Zojirushi - bền, đẹp, giữ nhiệt lâu', url: 'https://homechef.com.vn/binh-hop-giu-nhiet', bg: 'linear-gradient(150deg, #8c1c08, #ff9c73)' },
+				{ label: 'Khuyến Mại', sublabel: 'Bếp sang - Deal xịn, giảm đến 33%', url: 'https://homechef.com.vn/do-bep-tot-sale', image: 'Assets/cover.png' },
+				{ label: 'Đồ bếp', sublabel: 'Nồi chảo, dụng cụ nấu ăn', url: 'https://homechef.com.vn/do-bep', image: 'Assets/bep.svg' },
+				{ label: 'Đồ thuỷ tinh / sứ', sublabel: 'Bát đĩa, ly cốc, bình trà', url: 'https://homechef.com.vn/do-thuy-tinh', image: 'Assets/thuytinh.svg' },
+				{ label: 'Đồ điện', sublabel: 'Tiện lợi cho bếp hiện đại', url: 'https://homechef.com.vn/do-dien-gia-dung', image: 'Assets/dien.svg' },
+				{ label: 'Bình hộp giữ nhiệt', sublabel: 'Zojirushi - bền, đẹp, giữ nhiệt lâu', url: 'https://homechef.com.vn/binh-hop-giu-nhiet', image: 'Assets/giunhiet.svg' },
 			];
 
 			const track = document.getElementById('sliderTrack');
@@ -1035,7 +1026,7 @@
 				a.href = slide.url;
 				a.target = '_blank';
 				a.rel = 'noopener noreferrer';
-				a.style.setProperty('--slide-bg', slide.bg);
+				a.style.backgroundImage = `url('${slide.image}')`;
 				a.innerHTML = `<span class="slide-overlay"><strong>${slide.label}</strong><span>${slide.sublabel}</span></span>`;
 				track.appendChild(a);
 			});
