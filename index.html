@@ -709,6 +709,9 @@
 			}
 
 			.slider {
+				--slide-aspect-ratio: 1 / 1;
+				--slides-per-view: 2.5;
+				--slide-gap-count: 2;
 				--slide-gap: 0.55rem;
 				--slide-width: calc((100% - (var(--slide-gap-count) * var(--slide-gap))) / var(--slides-per-view));
 				--slide-step: calc(var(--slide-width) + var(--slide-gap));
@@ -734,6 +737,7 @@
 				aspect-ratio: var(--slide-aspect-ratio, 1 / 1);
 				overflow: hidden;
 				border-radius: 10px;
+				box-shadow: none;
 				color: #fff8f4;
 				text-decoration: none;
 				background: #751007 center / cover no-repeat;
@@ -762,10 +766,11 @@
 
 			.slider-dots {
 				position: absolute;
-				right: 0.55rem;
+				left: 50%;
 				bottom: 0.45rem;
 				display: flex;
 				gap: 0.3rem;
+				transform: translateX(-50%);
 			}
 
 			.slider-dots button {
@@ -798,23 +803,17 @@
 			}
 
 			.brand-list {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.45rem;
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 0.5rem;
 			}
 
-			.brand-chip {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				min-height: 2.1rem;
-				padding: 0.4rem 0.75rem;
-				border: 1px solid var(--color-link-hover-border);
-				border-radius: 999px;
-				background: var(--color-pale);
-				color: var(--color-sale);
-				font-size: 0.8rem;
-				font-weight: 700;
+			.brand-logo {
+				display: block;
+				width: 100%;
+				aspect-ratio: 600 / 260;
+				object-fit: cover;
+				border-radius: 7px;
 			}
 
 			/* ---------- Highlights ---------- */
@@ -890,6 +889,7 @@
 				}
 
 				.slider {
+					--slides-per-view: 1.5;
 					--slide-gap: 0.45rem;
 				}
 
@@ -1007,10 +1007,7 @@
 						</div>
 
 						<div class="about-slider" aria-label="Quick slides">
-							<div
-								class="slider"
-								style="--slide-aspect-ratio: 1 / 1; --slides-per-view: 2.5; --slide-gap-count: 2;"
-							>
+							<div class="slider">
 								<div class="slider-track" id="sliderTrack"></div>
 								<div class="slider-dots" id="sliderDots" aria-hidden="true"></div>
 							</div>
@@ -1019,14 +1016,12 @@
 						<section class="brands-section" aria-label="Brands">
 							<h3 class="brands-title">Thương hiệu chính hãng</h3>
 							<div class="brand-list">
-								<span class="brand-chip">Scanpan</span>
-								<span class="brand-chip">Tefal</span>
-								<span class="brand-chip">Zojirushi</span>
-								<span class="brand-chip">Luminarc</span>
-								<span class="brand-chip">Philips</span>
-								<span class="brand-chip">Bodum</span>
-								<span class="brand-chip">Dreamfarm</span>
-								<span class="brand-chip">Wilmax</span>
+								<img class="brand-logo" src="Assets/scanpan.svg" alt="Scanpan" loading="lazy" />
+								<img class="brand-logo" src="Assets/zoji.svg" alt="Zojirushi" loading="lazy" />
+								<img class="brand-logo" src="Assets/luminarc.svg" alt="Luminarc" loading="lazy" />
+								<img class="brand-logo" src="Assets/phillips.svg" alt="Philips" loading="lazy" />
+								<img class="brand-logo" src="Assets/bodum.svg" alt="Bodum" loading="lazy" />
+								<img class="brand-logo" src="Assets/dreamfarm.svg" alt="Dreamfarm" loading="lazy" />
 							</div>
 						</section>
 
@@ -1082,17 +1077,27 @@
 				track.appendChild(a);
 			});
 
-			const perView = 2.5;
+			const sliderEl = dotsWrap.parentElement;
 			let slideIndex = 0;
-			const maxIndex = Math.max(0, slides.length - Math.ceil(perView));
+			let maxIndex = 0;
 
-			for (let i = 0; i <= maxIndex; i++) {
-				const b = document.createElement('button');
-				b.type = 'button';
-				b.setAttribute('aria-label', `Go to position ${i + 1}`);
-				if (i === 0) b.classList.add('active-dot');
-				b.addEventListener('click', () => goToSlide(i));
-				dotsWrap.appendChild(b);
+			function buildDots() {
+				dotsWrap.innerHTML = '';
+				for (let i = 0; i <= maxIndex; i++) {
+					const b = document.createElement('button');
+					b.type = 'button';
+					b.setAttribute('aria-label', `Go to position ${i + 1}`);
+					b.addEventListener('click', () => goToSlide(i));
+					dotsWrap.appendChild(b);
+				}
+			}
+
+			function syncSlider() {
+				const perView = parseFloat(getComputedStyle(sliderEl).getPropertyValue('--slides-per-view')) || 2.5;
+				maxIndex = Math.max(0, slides.length - Math.ceil(perView));
+				slideIndex = Math.min(slideIndex, maxIndex);
+				buildDots();
+				renderSlider();
 			}
 
 			function renderSlider() {
@@ -1109,7 +1114,6 @@
 			}
 
 			// Autoplay: advances through the collection, pauses while the user interacts.
-			const sliderEl = dotsWrap.parentElement;
 			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			let autoplayTimer = null;
 
@@ -1151,6 +1155,8 @@
 				if (!sliderEl.matches(':hover') && !sliderEl.contains(document.activeElement)) startAutoplay();
 			});
 
+			window.addEventListener('resize', syncSlider);
+			syncSlider();
 			startAutoplay();
 
 			// ---------------- Quiz ----------------
