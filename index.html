@@ -712,7 +712,7 @@
 				--slide-aspect-ratio: 1 / 1;
 				--slides-per-view: 2.5;
 				--slide-gap-count: 2;
-				--slide-gap: 0.55rem;
+				--slide-gap: 0.75rem;
 				--slide-width: calc((100% - (var(--slide-gap-count) * var(--slide-gap))) / var(--slides-per-view));
 				--slide-step: calc(var(--slide-width) + var(--slide-gap));
 				position: relative;
@@ -789,7 +789,8 @@
 
 			/* ---------- Brands ---------- */
 			.brands-section {
-				padding: 0.2rem 1rem 1rem;
+				padding: 0.9rem 1rem 1rem;
+				border-top: 1px solid var(--color-border);
 			}
 
 			.brands-title {
@@ -896,7 +897,7 @@
 
 				.slider {
 					--slides-per-view: 1.5;
-					--slide-gap: 0.45rem;
+					--slide-gap: 0.6rem;
 				}
 
 				.feed,
@@ -1061,24 +1062,7 @@
 							</div>
 						</div>
 
-						<ul class="highlights" aria-label="Brand highlights">
-							<li>Sản phẩm chính hãng 100%, nguồn gốc rõ ràng</li>
-							<li>Giao hàng toàn quốc, nhận hàng tại nhà</li>
-							<li>Thanh toán linh hoạt nhiều hình thức</li>
-							<li>Đổi trả và bảo hành chính hãng</li>
-							<li>Tư vấn hỗ trợ 8h00 - 22h00 mỗi ngày</li>
-						</ul>
-					</article>
-
-					<section class="feed-card brands-card" aria-label="Brands">
-						<div class="feed-card-head">
-							<img src="Assets/favicon.svg" alt="" class="feed-avatar" />
-							<div>
-								<strong>Homechef</strong>
-								<span class="feed-time">Thương hiệu</span>
-							</div>
-						</div>
-						<div class="brands-section">
+						<section class="brands-section" aria-label="Brands">
 							<h3 class="brands-title">Thương hiệu chính hãng</h3>
 							<div class="brand-list">
 								<img class="brand-logo" src="Assets/scanpan.svg" alt="Scanpan" loading="lazy" />
@@ -1088,8 +1072,16 @@
 								<img class="brand-logo" src="Assets/bodum.svg" alt="Bodum" loading="lazy" />
 								<img class="brand-logo" src="Assets/dreamfarm.svg" alt="Dreamfarm" loading="lazy" />
 							</div>
-						</div>
-					</section>
+						</section>
+
+						<ul class="highlights" aria-label="Brand highlights">
+							<li>Sản phẩm chính hãng 100%, nguồn gốc rõ ràng</li>
+							<li>Giao hàng toàn quốc, nhận hàng tại nhà</li>
+							<li>Thanh toán linh hoạt nhiều hình thức</li>
+							<li>Đổi trả và bảo hành chính hãng</li>
+							<li>Tư vấn hỗ trợ 8h00 - 22h00 mỗi ngày</li>
+						</ul>
+					</article>
 
 					<nav class="feed-card links-card" aria-label="Main links">
 						<div class="feed-card-head">
