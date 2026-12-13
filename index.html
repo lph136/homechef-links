@@ -751,7 +751,6 @@
 				justify-content: flex-end;
 				gap: 0.12rem;
 				padding: 0.7rem 0.8rem;
-				background: linear-gradient(180deg, rgba(241, 91, 34, 0.08) 0%, rgba(117, 16, 7, 0.22) 45%, rgba(75, 9, 4, 0.92) 100%);
 			}
 
 			.slide-overlay strong {
@@ -1143,14 +1142,17 @@
 
 			function syncSlider() {
 				const perView = parseFloat(getComputedStyle(sliderEl).getPropertyValue('--slides-per-view')) || 2.5;
-				maxIndex = Math.max(0, slides.length - Math.ceil(perView));
+				maxIndex = Math.max(0, Math.ceil(slides.length - perView));
 				slideIndex = Math.min(slideIndex, maxIndex);
 				buildDots();
 				renderSlider();
 			}
 
 			function renderSlider() {
-				track.style.transform = `translateX(calc(-1 * ${slideIndex} * var(--slide-step)))`;
+				const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+				const maxTranslate = Math.max(0, track.scrollWidth - sliderEl.clientWidth);
+				const offset = Math.min(slideIndex * step, maxTranslate);
+				track.style.transform = `translateX(-${offset}px)`;
 				dotsWrap.querySelectorAll('button').forEach((dot, i) => {
 					dot.classList.toggle('active-dot', i === slideIndex);
 					dot.setAttribute('aria-current', i === slideIndex ? 'true' : 'false');
