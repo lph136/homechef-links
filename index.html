@@ -23,6 +23,10 @@
 		/>
 
 		<style>
+			html {
+				font-size: 18px;
+			}
+
 			:root {
 				--font-body: 'Lexend', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
 				--font-heading: 'Lexend', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -146,7 +150,7 @@
 
 			.tagline {
 				color: var(--color-text-secondary);
-				font-size: clamp(0.78rem, 2.5vw, 0.9rem);
+				font-size: clamp(0.9rem, 2.8vw, 1rem);
 				margin: 0.15rem 0 0;
 			}
 
@@ -156,7 +160,7 @@
 				gap: 0.35rem;
 				margin-top: 0.2rem;
 				color: var(--color-accent);
-				font-size: clamp(0.75rem, 2.5vw, 0.88rem);
+				font-size: clamp(0.85rem, 2.6vw, 0.95rem);
 				font-weight: 600;
 				text-decoration: none;
 			}
@@ -247,7 +251,7 @@
 			.quiz-section-kicker {
 				margin: 0;
 				color: var(--color-accent);
-				font-size: clamp(0.72rem, 2.2vw, 0.85rem);
+				font-size: clamp(0.8rem, 2.4vw, 0.9rem);
 				font-weight: 700;
 				letter-spacing: 0.04em;
 				text-transform: uppercase;
@@ -265,7 +269,7 @@
 				max-width: 36rem;
 				margin: 0.65rem auto 0;
 				color: var(--color-text-secondary);
-				font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+				font-size: clamp(1rem, 3.5vw, 1.1rem);
 				line-height: 1.55;
 			}
 
@@ -319,7 +323,7 @@
 			.quiz-progress-text {
 				flex-shrink: 0;
 				color: var(--color-text-secondary);
-				font-size: clamp(0.72rem, 2.1vw, 0.8rem);
+				font-size: clamp(0.8rem, 2.4vw, 0.9rem);
 				font-weight: 600;
 			}
 
@@ -332,7 +336,7 @@
 			.quiz-title {
 				max-width: 36rem;
 				margin: 0 auto 1rem;
-				font-size: clamp(1.15rem, 5vw, 1.4rem);
+				font-size: clamp(1.25rem, 5vw, 1.55rem);
 				font-weight: 700;
 				line-height: 1.45;
 			}
@@ -388,7 +392,7 @@
 				background: #fff;
 				color: var(--color-text-body);
 				font: inherit;
-				font-size: clamp(0.84rem, 2.5vw, 0.95rem);
+				font-size: clamp(0.95rem, 2.8vw, 1.05rem);
 				line-height: 1.45;
 				text-align: center;
 				cursor: pointer;
@@ -443,7 +447,7 @@
 				min-height: 2.75rem;
 				padding: 0.75rem 1rem;
 				font-family: var(--font-body);
-				font-size: clamp(0.82rem, 2.4vw, 0.92rem);
+				font-size: clamp(0.95rem, 2.8vw, 1.05rem);
 				font-weight: 600;
 				line-height: 1.25;
 				text-align: center;
@@ -691,7 +695,7 @@
 			.feed-card-head strong {
 				display: block;
 				font-family: var(--font-heading);
-				font-size: clamp(0.84rem, 2.5vw, 0.92rem);
+				font-size: clamp(0.95rem, 2.8vw, 1.05rem);
 				font-weight: 700;
 				line-height: 1.2;
 			}
@@ -700,7 +704,7 @@
 				display: block;
 				margin-top: 0.1rem;
 				color: var(--color-text-secondary);
-				font-size: clamp(0.7rem, 2.1vw, 0.78rem);
+				font-size: clamp(0.8rem, 2.4vw, 0.9rem);
 			}
 
 			/* ---------- Slider ---------- */
@@ -723,6 +727,12 @@
 				display: flex;
 				gap: var(--slide-gap);
 				transition: transform 0.42s;
+				cursor: grab;
+				touch-action: pan-y;
+			}
+
+			.slider-track:active {
+				cursor: grabbing;
 			}
 
 			.slider-track.no-transition {
@@ -754,36 +764,40 @@
 			}
 
 			.slide-overlay strong {
-				font-size: clamp(0.74rem, 2.4vw, 0.88rem);
+				font-size: clamp(0.9rem, 2.8vw, 1rem);
 				line-height: 1.2;
 			}
 
 			.slide-overlay span {
-				font-size: clamp(0.66rem, 2.1vw, 0.76rem);
+				font-size: clamp(0.8rem, 2.4vw, 0.9rem);
 				opacity: 0.9;
 			}
 
 			.slider-dots {
-				position: absolute;
-				left: 50%;
-				bottom: 0.45rem;
 				display: flex;
-				gap: 0.3rem;
-				transform: translateX(-50%);
+				justify-content: center;
+				gap: 0.4rem;
+				margin-top: 0.7rem;
 			}
 
 			.slider-dots button {
-				width: 0.42rem;
-				height: 0.42rem;
+				width: 0.6rem;
+				height: 0.6rem;
 				padding: 0;
 				border: 0;
-				background: rgba(255, 255, 255, 0.5);
+				background: var(--color-border);
 				border-radius: 999px;
 				cursor: pointer;
+				transition: background-color 0.15s, transform 0.15s;
+			}
+
+			.slider-dots button:hover {
+				transform: scale(1.2);
 			}
 
 			.slider-dots button.active-dot {
-				background: var(--color-accent-light);
+				background: var(--color-accent);
+				transform: scale(1.15);
 			}
 
 			/* ---------- Brands ---------- */
@@ -795,7 +809,7 @@
 			.brands-title {
 				margin: 0 0 0.85rem;
 				color: var(--color-accent);
-				font-size: clamp(0.7rem, 2.2vw, 0.8rem);
+				font-size: clamp(0.8rem, 2.5vw, 0.9rem);
 				font-weight: 700;
 				letter-spacing: 0.04em;
 				text-transform: uppercase;
@@ -829,7 +843,7 @@
 				display: flex;
 				align-items: flex-start;
 				gap: 0.45rem;
-				font-size: clamp(0.82rem, 2.5vw, 0.92rem);
+				font-size: clamp(0.95rem, 2.8vw, 1.05rem);
 				line-height: 1.4;
 			}
 
@@ -859,7 +873,7 @@
 				background: var(--color-link-bg);
 				color: var(--color-link-text);
 				box-shadow: 0 1px 2px rgba(117, 16, 7, 0.05);
-				font-size: clamp(0.8rem, 2.4vw, 0.88rem);
+				font-size: clamp(0.95rem, 2.8vw, 1.05rem);
 				font-weight: 600;
 				line-height: 1.3;
 				text-align: center;
@@ -918,45 +932,49 @@
 				}
 
 				.tagline {
-					font-size: 0.76rem;
+					font-size: 0.9rem;
 				}
 
 				.website-link {
-					font-size: 0.74rem;
+					font-size: 0.85rem;
 				}
 
 				.quiz-section-title {
-					font-size: clamp(1.3rem, 6vw, 1.6rem);
+					font-size: clamp(1.4rem, 6vw, 1.75rem);
 				}
 
 				.link {
-					font-size: 0.8rem;
+					font-size: 0.95rem;
 				}
 
 				.highlights li {
-					font-size: 0.82rem;
+					font-size: 0.95rem;
 				}
 			}
 
 			@media (max-width: 360px) {
+				html {
+					font-size: 17px;
+				}
+
 				.tagline {
-					font-size: 0.72rem;
+					font-size: 0.88rem;
 				}
 
 				.slide-overlay strong {
-					font-size: 0.72rem;
+					font-size: 0.9rem;
 				}
 
 				.slide-overlay span {
-					font-size: 0.64rem;
+					font-size: 0.8rem;
 				}
 
 				.link {
-					font-size: 0.76rem;
+					font-size: 0.92rem;
 				}
 
 				.highlights li {
-					font-size: 0.78rem;
+					font-size: 0.92rem;
 				}
 			}
 		</style>
@@ -1058,8 +1076,8 @@
 						<div class="about-slider" aria-label="Quick slides">
 							<div class="slider">
 								<div class="slider-track" id="sliderTrack"></div>
-								<div class="slider-dots" id="sliderDots" aria-hidden="true"></div>
 							</div>
+							<div class="slider-dots" id="sliderDots" aria-label="Carousel navigation"></div>
 						</div>
 
 						<section class="brands-section" aria-label="Brands">
@@ -1126,9 +1144,10 @@
 				track.appendChild(a);
 			});
 
-			const sliderEl = dotsWrap.parentElement;
+			const sliderEl = document.querySelector('.slider');
 			let slideIndex = 0;
 			let maxIndex = 0;
+			let currentOffset = 0;
 
 			function buildDots() {
 				dotsWrap.innerHTML = '';
@@ -1149,11 +1168,21 @@
 				renderSlider();
 			}
 
+			function sliderMetrics() {
+				return {
+					step: track.children[1].offsetLeft - track.children[0].offsetLeft,
+					maxTranslate: Math.max(0, track.scrollWidth - sliderEl.clientWidth),
+				};
+			}
+
+			function setOffset(offset) {
+				currentOffset = Math.max(0, Math.min(offset, sliderMetrics().maxTranslate));
+				track.style.transform = `translateX(-${currentOffset}px)`;
+			}
+
 			function renderSlider() {
-				const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
-				const maxTranslate = Math.max(0, track.scrollWidth - sliderEl.clientWidth);
-				const offset = Math.min(slideIndex * step, maxTranslate);
-				track.style.transform = `translateX(-${offset}px)`;
+				const { step } = sliderMetrics();
+				setOffset(slideIndex * step);
 				dotsWrap.querySelectorAll('button').forEach((dot, i) => {
 					dot.classList.toggle('active-dot', i === slideIndex);
 					dot.setAttribute('aria-current', i === slideIndex ? 'true' : 'false');
@@ -1192,20 +1221,57 @@
 				document.hidden ? stopAutoplay() : startAutoplay();
 			});
 
-			let dragStart = null;
+			let dragStartX = null;
+			let dragStartOffset = 0;
+			let dragged = false;
+
 			track.addEventListener('pointerdown', (e) => {
-				dragStart = e.clientX;
+				if (e.pointerType === 'mouse' && e.button !== 0) return;
+				dragStartX = e.clientX;
+				dragStartOffset = currentOffset;
+				dragged = false;
 				track.classList.add('no-transition');
 				stopAutoplay();
+				try {
+					track.setPointerCapture(e.pointerId);
+				} catch (_) {
+					/* synthetic or unsupported pointer capture */
+				}
 			});
-			window.addEventListener('pointerup', (e) => {
-				if (dragStart === null) return;
-				const delta = e.clientX - dragStart;
-				dragStart = null;
+
+			track.addEventListener('pointermove', (e) => {
+				if (dragStartX === null) return;
+				const delta = e.clientX - dragStartX;
+				if (Math.abs(delta) > 5) dragged = true;
+				setOffset(dragStartOffset - delta);
+			});
+
+			function endDrag(e) {
+				if (dragStartX === null) return;
+				const delta = e.clientX - dragStartX;
+				dragStartX = null;
 				track.classList.remove('no-transition');
-				if (Math.abs(delta) > 40) goToSlide(slideIndex + (delta < 0 ? 1 : -1));
-				if (!sliderEl.matches(':hover') && !sliderEl.contains(document.activeElement)) startAutoplay();
-			});
+				const { step } = sliderMetrics();
+				if (Math.abs(delta) > 40) {
+					goToSlide(slideIndex + (delta < 0 ? 1 : -1));
+				} else {
+					goToSlide(Math.round(currentOffset / step));
+				}
+				if (!sliderEl.matches(':hover') && !dotsWrap.matches(':hover')) startAutoplay();
+			}
+
+			track.addEventListener('pointerup', endDrag);
+			track.addEventListener('pointercancel', endDrag);
+			track.addEventListener(
+				'click',
+				(e) => {
+					if (!dragged) return;
+					e.preventDefault();
+					e.stopPropagation();
+					dragged = false;
+				},
+				true
+			);
 
 			window.addEventListener('resize', syncSlider);
 			syncSlider();
